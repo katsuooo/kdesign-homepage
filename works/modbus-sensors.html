@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="CO2・風向・差圧・温湿度の各センサの値をMODBUSでPLCへ送るセンサユニット（子機）を開発。既存のPLC設備に、空調・換気・環境の計測を後から追加できます。回路設計からファームウェアまで一貫対応した組込み開発の実績です。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="canonical" href="https://katsuooo.github.io/kdesign-homepage/works/modbus-sensors.html">
+  <link rel="icon" href="../img/favicon.ico">
+  <title>MODBUS対応センサユニット一覧（CO2・風向・差圧・温湿度）| ケイデザイン</title>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ケイデザイン">
+  <meta property="og:title" content="空調・換気・環境の計測をPLCへ。MODBUS対応センサユニット（CO2・風向・差圧・温湿度）">
+  <meta property="og:description" content="CO2・風向・差圧・温湿度のセンサ値をMODBUSでPLCへ。同じ仕組みで設計したセンサユニットのシリーズです。">
+  <meta property="og:url" content="https://katsuooo.github.io/kdesign-homepage/works/modbus-sensors.html">
+  <meta property="og:image" content="https://katsuooo.github.io/kdesign-homepage/img/icon_work/icon3.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "空調・換気・環境の計測をPLCへ。MODBUS対応センサユニット（CO2・風向・差圧・温湿度）",
+      "description": "CO2・風向・差圧・温湿度の各センサの値をMODBUSでPLCに送るセンサユニット（子機）の開発実績。",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "publisher": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "mainEntityOfPage": "https://katsuooo.github.io/kdesign-homepage/works/modbus-sensors.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://katsuooo.github.io/kdesign-homepage/" },
+        { "@type": "ListItem", "position": 2, "name": "実績", "item": "https://katsuooo.github.io/kdesign-homepage/#recent-dev" },
+        { "@type": "ListItem", "position": 3, "name": "MODBUS対応センサユニット", "item": "https://katsuooo.github.io/kdesign-homepage/works/modbus-sensors.html" }
+      ]
+    }
+  ]
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0d9488; --teal-dark: #0f766e; --teal-light: #14b8a6;
+      --indigo: #4338ca; --violet: #7c3aed;
+      --text-dark: #0f172a; --text-mid: #475569; --line: #e2e8f0;
+    }
+    body { font-family: 'Noto Sans JP', sans-serif; color: var(--text-dark); line-height: 1.9; }
+
+    .navbar-custom {
+      background: rgba(30, 10, 70, 0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(167,139,250,0.15);
+    }
+    .navbar-custom .navbar-brand { font-weight: 300; font-size: 20px; letter-spacing: 0.1rem; }
+    .navbar-custom .nav-link { font-weight: 300; font-size: 15px; }
+
+    .case-hero {
+      background: linear-gradient(150deg, #4338ca 0%, #7c3aed 50%, #6366f1 100%);
+      color: #fff;
+      padding: calc(56px + 4rem) 0 4rem;
+    }
+    .case-hero .breadcrumb { font-size: 0.8rem; margin-bottom: 1.5rem; }
+    .case-hero .breadcrumb a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .case-hero .breadcrumb a:hover { color: #fff; }
+    .case-hero .breadcrumb-item.active { color: rgba(255,255,255,0.95); }
+    .case-hero .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.5); }
+    .case-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12rem;
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 2rem; padding: 0.2rem 0.8rem; margin-bottom: 1rem;
+    }
+    .case-hero h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.55; letter-spacing: 0.03rem; }
+    @media (min-width: 992px) { .case-hero h1 { font-size: 2.2rem; } }
+    .case-hero .lead { color: rgba(255,255,255,0.88); font-size: 1rem; margin-top: 1rem; }
+
+    .case-summary {
+      background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      box-shadow: 0 8px 32px rgba(15,23,42,0.08);
+      margin-top: -2.5rem; position: relative; padding: 1.75rem 2rem;
+    }
+    .case-summary dt { font-size: 0.78rem; color: var(--teal-dark); font-weight: 700; letter-spacing: 0.05rem; }
+    .case-summary dd { margin-bottom: 0.9rem; font-size: 0.95rem; }
+    .case-summary dd:last-child { margin-bottom: 0; }
+
+    .case-section { padding: 4rem 0 1rem; }
+    .case-section h2 {
+      font-size: 1.35rem; font-weight: 700; padding-left: 0.9rem; margin-bottom: 1.5rem;
+      border-left: 4px solid var(--teal);
+    }
+    .case-section p { color: var(--text-mid); }
+
+    .before-after { display: grid; gap: 1rem; }
+    @media (min-width: 768px) { .before-after { grid-template-columns: 1fr auto 1fr; align-items: stretch; } }
+    .ba-box { border-radius: 0.9rem; padding: 1.5rem; }
+    .ba-box h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .ba-box p { margin: 0; font-size: 0.92rem; }
+    .ba-before { background: #f8fafc; border: 1px solid var(--line); }
+    .ba-before h3 { color: var(--text-mid); }
+    .ba-after { background: #f0fdfa; border: 1px solid rgba(13,148,136,0.25); }
+    .ba-after h3 { color: var(--teal-dark); }
+    .ba-arrow { display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 1.6rem; }
+    @media (max-width: 767px) { .ba-arrow { transform: rotate(90deg); } }
+
+    .feature { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+    .feature:first-of-type { border-top: 0; padding-top: 0.5rem; }
+    .feature h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .feature h3 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--teal); color: #fff;
+      font-size: 0.85rem; margin-right: 0.5rem; vertical-align: 0.1rem;
+    }
+    .feature ul { color: var(--text-mid); padding-left: 1.2rem; font-size: 0.93rem; }
+    .feature ul li { margin-bottom: 0.3rem; }
+    .feature figure { margin: 0; }
+    .feature figure img {
+      width: 100%; height: auto; border-radius: 0.6rem;
+      border: 1px solid var(--line); box-shadow: 0 4px 20px rgba(15,23,42,0.08);
+    }
+    .feature figcaption { font-size: 0.78rem; color: #94a3b8; margin-top: 0.5rem; text-align: center; }
+
+    .point-card { background: #f5f3ff; border: 1px solid rgba(124,58,237,0.12); border-radius: 0.9rem; padding: 1.5rem; height: 100%; }
+    .point-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.5rem; }
+    .point-card p { font-size: 0.9rem; margin: 0; }
+
+    .case-cta {
+      margin: 4rem 0 5rem; padding: 3rem 1.5rem; text-align: center; border-radius: 1.2rem;
+      background: linear-gradient(150deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%); color: #fff;
+    }
+    .case-cta h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .case-cta p { color: rgba(255,255,255,0.9); margin-bottom: 1.75rem; }
+    .case-cta .btn-cta {
+      background: #fff; color: var(--teal-dark); font-weight: 700; border-radius: 2rem;
+      padding: 0.85rem 2.5rem; text-decoration: none; display: inline-block; transition: transform 0.2s;
+    }
+    .case-cta .btn-cta:hover { transform: translateY(-2px); }
+
+    .diagram { margin: 1.5rem 0 0; background:#fff; border:1px solid var(--line); border-radius:0.9rem; padding:1.25rem; }
+    .diagram svg { width:100%; height:auto; display:block; font-family:'Noto Sans JP',sans-serif; }
+    .diagram figcaption { font-size:0.78rem; color:#94a3b8; margin-top:0.5rem; text-align:center; }
+    .feature > p { color: var(--text-mid); font-size: 0.93rem; }
+
+    footer { background-color: #071520; border-top: 1px solid rgba(13,148,136,0.2); }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="../">ケイデザイン</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../">トップ</a></li>
+          <li class="nav-item"><a class="nav-link" href="../#strengths">強み</a></li>
+          <li class="nav-item"><a class="nav-link" href="../#recent-dev">実績</a></li>
+          <li class="nav-item"><a class="nav-link" href="../#skills">対応技術</a></li>
+          <li class="nav-item"><a class="nav-link" href="../#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../">トップ</a></li>
+          <li class="breadcrumb-item"><a href="../#recent-dev">実績</a></li>
+          <li class="breadcrumb-item active" aria-current="page">MODBUS対応センサユニット</li>
+        </ol>
+      </nav>
+      <span class="case-label">開発実績 ／ 組込み・PLC・IoT計測</span>
+      <h1>空調・換気・環境の計測をPLCへ。<br>MODBUS対応センサユニット</h1>
+      <p class="lead">CO2・風向・差圧・温湿度。センサの値を取り込み、MODBUSでPLCへ送るセンサユニット（子機）を、センサの種類ごとに開発しています。どれも共通の仕組みで設計しているので、既存のPLC設備に計測を後から追加しやすくなります。</p>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 960px;">
+
+    <div class="case-summary">
+      <div class="row">
+        <div class="col-md-6">
+          <dl class="mb-md-0">
+            <dt>用途</dt><dd>PLC設備への空調・換気・環境の計測の追加</dd>
+            <dt>通信</dt><dd>MODBUS（PLCが親機、各ユニットが子機）</dd>
+          </dl>
+        </div>
+        <div class="col-md-6">
+          <dl class="mb-0">
+            <dt>開発したもの</dt><dd>MODBUS対応 CO2センサユニット／風向センサユニット／差圧センサユニット／温湿度センサユニット</dd>
+            <dt>担当範囲</dt><dd>回路設計・基板・マイコンファームウェア</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>こんな課題に応えるユニットです</h2>
+      <div class="before-after">
+        <div class="ba-box ba-before">
+          <h3>よくある悩み</h3>
+          <p>空調や換気を<strong>実際の環境に合わせて制御したい</strong>。けれど使いたいセンサがPLCに直接つながらなかったり、つなぐための変換器や配線が大がかりになったりしがちです。</p>
+        </div>
+        <div class="ba-arrow" aria-hidden="true">➜</div>
+        <div class="ba-box ba-after">
+          <h3>MODBUSセンサユニットなら</h3>
+          <p>センサの近くにユニットを置き、<strong>通信線でPLCとつなぐだけ</strong>。PLCは標準的なMODBUSの読み出しで、CO2濃度や風向、差圧、温湿度の値を扱えます。</p>
+        </div>
+      </div>
+      <p class="mt-4">MODBUSは産業機器で広く使われている標準の通信プロトコルです。対応しているPLCであれば、センサの種類が変わっても同じ方法で計測値を読み出し、制御に使えます。</p>
+    </section>
+
+    <section class="case-section">
+      <h2>システム構成</h2>
+      <p>各センサの値をそれぞれのセンサユニットが取り込み、MODBUSでPLC（親機）へ送ります。PLCから見るとどのユニットも「MODBUSの子機」なので、必要なセンサを組み合わせて計測点を増やせます。</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 860 320" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="dg-title">MODBUS対応センサユニットのシステム構成図</title>
+          <desc id="dg-desc">CO2センサ、風向センサ、差圧センサ、温湿度センサの値を、それぞれのセンサユニットが取り込み、MODBUS通信でPLCへ送る。</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+            </marker>
+          </defs>
+
+          <text x="345" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">ケイデザインが開発（MODBUS子機）</text>
+
+          <rect x="10" y="35" width="160" height="56" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="90" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">CO2センサ</text>
+          <text x="90" y="78" text-anchor="middle" font-size="11" fill="#475569">CO2濃度</text>
+          <line x1="170" y1="63" x2="246" y2="63" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+          <rect x="250" y="33" width="190" height="60" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+          <text x="345" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">CO2センサユニット</text>
+          <line x1="440" y1="63" x2="530" y2="63" stroke="#0d9488" stroke-width="2.5"/>
+          <rect x="10" y="105" width="160" height="56" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="90" y="129" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">風向センサ</text>
+          <text x="90" y="148" text-anchor="middle" font-size="11" fill="#475569">風の向き</text>
+          <line x1="170" y1="133" x2="246" y2="133" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+          <rect x="250" y="103" width="190" height="60" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+          <text x="345" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">風向センサユニット</text>
+          <line x1="440" y1="133" x2="530" y2="133" stroke="#0d9488" stroke-width="2.5"/>
+          <rect x="10" y="175" width="160" height="56" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="90" y="199" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">差圧センサ</text>
+          <text x="90" y="218" text-anchor="middle" font-size="11" fill="#475569">2点間の圧力差</text>
+          <line x1="170" y1="203" x2="246" y2="203" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+          <rect x="250" y="173" width="190" height="60" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+          <text x="345" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">差圧センサユニット</text>
+          <line x1="440" y1="203" x2="530" y2="203" stroke="#0d9488" stroke-width="2.5"/>
+          <rect x="10" y="245" width="160" height="56" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="90" y="269" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">温湿度センサ</text>
+          <text x="90" y="288" text-anchor="middle" font-size="11" fill="#475569">温度・湿度</text>
+          <line x1="170" y1="273" x2="246" y2="273" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+          <rect x="250" y="243" width="190" height="60" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+          <text x="345" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">温湿度センサユニット</text>
+          <line x1="440" y1="273" x2="530" y2="273" stroke="#0d9488" stroke-width="2.5"/>
+
+          <line x1="530" y1="63" x2="530" y2="273" stroke="#0d9488" stroke-width="2.5"/>
+          <line x1="530" y1="168" x2="636" y2="168" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text x="583" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">MODBUS</text>
+
+          <rect x="640" y="108" width="200" height="120" rx="14" fill="#f5f3ff" stroke="#a78bfa"/>
+          <text x="740" y="158" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">PLC</text>
+          <text x="740" y="184" text-anchor="middle" font-size="13" fill="#475569">（親機・空調／換気制御）</text>
+        </svg>
+        <figcaption>システム構成のイメージ</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section">
+      <h2>開発したセンサユニット</h2>
+      <div class="feature">
+        <h3><span class="num">1</span>CO2センサユニット</h3>
+        <ul>
+          <li>CO2濃度を計測し、MODBUSでPLCへ送信</li>
+          <li>パチンコ店で、濃度に応じて換気の風量を制御する用途に使われています（<a href="modbus-co2.html">導入事例を見る</a>）</li>
+        </ul>
+      </div>
+      <div class="feature">
+        <h3><span class="num">2</span>風向センサユニット</h3>
+        <ul>
+          <li>風向センサの値を取り込み、MODBUSでPLCへ送信</li>
+          <li>風の向きをPLCで扱えるので、外気の状態に合わせた換気や設備の制御に活かせる</li>
+        </ul>
+      </div>
+      <div class="feature">
+        <h3><span class="num">3</span>差圧センサユニット</h3>
+        <ul>
+          <li>2点間の圧力差を計測し、MODBUSでPLCへ送信</li>
+          <li>室内外やダクト内の圧力差をPLCで監視でき、風量の調整や異常の検知に使える</li>
+        </ul>
+      </div>
+      <div class="feature">
+        <h3><span class="num">4</span>温湿度センサユニット</h3>
+        <ul>
+          <li>温度と湿度を計測し、MODBUSでPLCへ送信</li>
+          <li>空調の制御や、室内環境の記録・監視に使える</li>
+        </ul>
+      </div>
+      <div class="feature">
+        <h3><span class="num">5</span>共通の仕組みで、シリーズとして設計</h3>
+        <p>どのユニットも「センサの値を取り込み、MODBUSでPLCへ渡す」という同じ考え方で設計しています。同じ仕組みで、<a href="modbus-io.html">温度計・接点入出力・アナログ電圧入出力のIOユニット</a>も開発しています。</p>
+        <p class="mb-0">センサの種類が変わっても、PLCから見た使い方は共通です。ここにないセンサも、同じ仕組みでMODBUS化できます。</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>この実績のポイント</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="point-card">
+            <h3>ハードもソフトもわかる</h3>
+            <p>センサの入力回路から基板、マイコンのファームウェア、PLCとの通信仕様まで一貫して担当。窓口が一本なので、仕様の行き違いが起きにくくなります。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="point-card">
+            <h3>既存のPLCを活かせる</h3>
+            <p>産業用の標準プロトコルであるMODBUSに対応。今ある制御盤やPLCをそのまま使いながら、環境の計測を制御に取り入れられます。</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="point-card">
+            <h3>センサに合わせて作れる</h3>
+            <p>CO2・風向・差圧・温湿度と、センサごとに子機を設計。使いたいセンサがPLCにつながらないときもご相談ください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta">
+      <h2>そのセンサ、PLCにつなげませんか？</h2>
+      <p>センサのMODBUS化から、PLC連携、データの見える化（ウェブアプリ）まで一貫して対応します。<br class="d-none d-md-inline">既存設備への後付けや、市販品では合わない仕様のご相談もお気軽にどうぞ。</p>
+      <a href="../#contact" class="btn-cta">お問い合わせはこちら</a>
+    </section>
+
+  </main>
+
+  <footer class="py-5">
+    <div class="container">
+      <p class="m-0 text-center text-white small">Copyright &copy; kdesign 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
