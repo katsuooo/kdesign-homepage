@@ -354,6 +354,19 @@
       color: var(--teal); text-transform: uppercase; margin-bottom: 0.25rem;
     }
     .career-name { font-size: 1.6rem; font-weight: 300; letter-spacing: 0.2rem; color: var(--text-dark); margin-bottom: 0; }
+
+    /* ── Column section ── */
+    .column-section { padding: 5rem 0; background: #fff; }
+    .column-card {
+      display: block; background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem;
+      padding: 1.5rem 1.75rem; text-decoration: none; color: inherit; height: 100%;
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    .column-card:hover { border-color: rgba(13,148,136,0.4); box-shadow: 0 10px 30px rgba(13,148,136,0.12); }
+    .column-card .column-tag { font-size: 0.72rem; font-weight: 700; color: var(--teal-dark); }
+    .column-card h3 { font-size: 1.02rem; font-weight: 700; margin: 0.4rem 0 0.5rem; line-height: 1.6; color: var(--text-dark); }
+    .column-card p { font-size: 0.86rem; color: var(--text-mid); margin: 0 0 0.4rem; }
+    .column-card time { font-size: 0.78rem; color: #94a3b8; }
   </style>
 </head>
 
@@ -373,6 +386,7 @@
           <li class="nav-item"><a class="nav-link" href="#recent-dev" style="font-weight:300; font-size:15px;">実績</a></li>
           <li class="nav-item"><a class="nav-link" href="#career" style="font-weight:300; font-size:15px;">経歴</a></li>
           <li class="nav-item"><a class="nav-link" href="#skills" style="font-weight:300; font-size:15px;">対応技術</a></li>
+          <li class="nav-item"><a class="nav-link" href="column/index.html" style="font-weight:300; font-size:15px;">コラム</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact" style="font-weight:300; font-size:15px;">お問い合わせ</a></li>
         </ul>
       </div>
@@ -570,6 +584,27 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- Column (latest 3) -->
+  <section id="column" class="column-section">
+    <div class="container">
+      <h2 class="text-center section-title">コラム</h2>
+      <div class="row g-4 justify-content-center">
+        <!-- 新しい記事はここ（先頭）に追加し、4本目以降は削除 -->
+        <div class="col-lg-4 col-md-6">
+          <a class="column-card" href="column/excel-to-webapp.html">
+            <span class="column-tag">業務効率化・ウェブアプリ</span>
+            <h3>手書き・Excelの勤怠とスケジュール管理、専用Webアプリに切り替えるときの考え方</h3>
+            <p>市販のクラウドサービスとオーダーメイドの違いと、移行で気をつけたい5つのポイント。</p>
+            <time datetime="2026-12-07">2026年12月7日</time>
+          </a>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="column/index.html" class="btn-outline-teal">コラム一覧を見る</a>
       </div>
     </div>
   </section>
