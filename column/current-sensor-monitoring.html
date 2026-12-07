@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="通信機能のない古い設備でも、電流センサを使えば稼働状況やCO2排出量を見える化できます。電流から電力量・CO2排出量を出す計算の考え方、計測から無線送信・集計・表示までの流れ、有線と無線の選び方を紹介します。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="canonical" href="https://katsuooo.github.io/kdesign-homepage/column/current-sensor-monitoring.html">
+  <link rel="icon" href="../img/favicon.ico">
+  <title>コラム：電流センサで設備の稼働状況とCO2排出量を見える化する方法 | ケイデザイン</title>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ケイデザイン">
+  <meta property="og:title" content="電流センサで設備の稼働状況とCO2排出量を見える化する方法">
+  <meta property="og:description" content="通信機能のない古い設備でも、電流センサを使えば稼働状況やCO2排出量を見える化できます。電流から電力量・CO2排出量を出す計算の考え方、計測から無線送信・集計・表示までの流れ、有線と無線の選び方を紹介します。">
+  <meta property="og:url" content="https://katsuooo.github.io/kdesign-homepage/column/current-sensor-monitoring.html">
+  <meta property="og:image" content="https://katsuooo.github.io/kdesign-homepage/img/icon_work/icon.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "電流センサで設備の稼働状況とCO2排出量を見える化する方法",
+      "description": "通信機能のない古い設備でも、電流センサを使えば稼働状況やCO2排出量を見える化できます。電流から電力量・CO2排出量を出す計算の考え方、計測から無線送信・集計・表示までの流れ、有線と無線の選び方を紹介します。",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "publisher": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "mainEntityOfPage": "https://katsuooo.github.io/kdesign-homepage/column/current-sensor-monitoring.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://katsuooo.github.io/kdesign-homepage/" },
+        { "@type": "ListItem", "position": 2, "name": "コラム", "item": "https://katsuooo.github.io/kdesign-homepage/column/" },
+        { "@type": "ListItem", "position": 3, "name": "電流センサで稼働状況とCO2を見える化", "item": "https://katsuooo.github.io/kdesign-homepage/column/current-sensor-monitoring.html" }
+      ]
+    }
+  ]
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0d9488; --teal-dark: #0f766e; --teal-light: #14b8a6;
+      --indigo: #4338ca; --violet: #7c3aed;
+      --text-dark: #0f172a; --text-mid: #475569; --line: #e2e8f0;
+    }
+    body { font-family: 'Noto Sans JP', sans-serif; color: var(--text-dark); line-height: 1.9; }
+
+    .navbar-custom {
+      background: rgba(30, 10, 70, 0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(167,139,250,0.15);
+    }
+    .navbar-custom .navbar-brand { font-weight: 300; font-size: 20px; letter-spacing: 0.1rem; }
+    .navbar-custom .nav-link { font-weight: 300; font-size: 15px; }
+
+    .case-hero {
+      background: linear-gradient(150deg, #4338ca 0%, #7c3aed 50%, #6366f1 100%);
+      color: #fff;
+      padding: calc(56px + 4rem) 0 4rem;
+    }
+    .case-hero .breadcrumb { font-size: 0.8rem; margin-bottom: 1.5rem; }
+    .case-hero .breadcrumb a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .case-hero .breadcrumb a:hover { color: #fff; }
+    .case-hero .breadcrumb-item.active { color: rgba(255,255,255,0.95); }
+    .case-hero .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.5); }
+    .case-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12rem;
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 2rem; padding: 0.2rem 0.8rem; margin-bottom: 1rem;
+    }
+    .case-hero h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.55; letter-spacing: 0.03rem; }
+    @media (min-width: 992px) { .case-hero h1 { font-size: 2.2rem; } }
+    .case-hero .lead { color: rgba(255,255,255,0.88); font-size: 1rem; margin-top: 1rem; }
+
+    .case-summary {
+      background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      box-shadow: 0 8px 32px rgba(15,23,42,0.08);
+      margin-top: -2.5rem; position: relative; padding: 1.75rem 2rem;
+    }
+    .case-summary dt { font-size: 0.78rem; color: var(--teal-dark); font-weight: 700; letter-spacing: 0.05rem; }
+    .case-summary dd { margin-bottom: 0.9rem; font-size: 0.95rem; }
+    .case-summary dd:last-child { margin-bottom: 0; }
+
+    .case-section { padding: 4rem 0 1rem; }
+    .case-section h2 {
+      font-size: 1.35rem; font-weight: 700; padding-left: 0.9rem; margin-bottom: 1.5rem;
+      border-left: 4px solid var(--teal);
+    }
+    .case-section p { color: var(--text-mid); }
+
+    .before-after { display: grid; gap: 1rem; }
+    @media (min-width: 768px) { .before-after { grid-template-columns: 1fr auto 1fr; align-items: stretch; } }
+    .ba-box { border-radius: 0.9rem; padding: 1.5rem; }
+    .ba-box h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .ba-box p { margin: 0; font-size: 0.92rem; }
+    .ba-before { background: #f8fafc; border: 1px solid var(--line); }
+    .ba-before h3 { color: var(--text-mid); }
+    .ba-after { background: #f0fdfa; border: 1px solid rgba(13,148,136,0.25); }
+    .ba-after h3 { color: var(--teal-dark); }
+    .ba-arrow { display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 1.6rem; }
+    @media (max-width: 767px) { .ba-arrow { transform: rotate(90deg); } }
+
+    .feature { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+    .feature:first-of-type { border-top: 0; padding-top: 0.5rem; }
+    .feature h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .feature h3 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--teal); color: #fff;
+      font-size: 0.85rem; margin-right: 0.5rem; vertical-align: 0.1rem;
+    }
+    .feature ul { color: var(--text-mid); padding-left: 1.2rem; font-size: 0.93rem; }
+    .feature ul li { margin-bottom: 0.3rem; }
+    .feature figure { margin: 0; }
+    .feature figure img {
+      width: 100%; height: auto; border-radius: 0.6rem;
+      border: 1px solid var(--line); box-shadow: 0 4px 20px rgba(15,23,42,0.08);
+    }
+    .feature figcaption { font-size: 0.78rem; color: #94a3b8; margin-top: 0.5rem; text-align: center; }
+
+    .point-card { background: #f5f3ff; border: 1px solid rgba(124,58,237,0.12); border-radius: 0.9rem; padding: 1.5rem; height: 100%; }
+    .point-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.5rem; }
+    .point-card p { font-size: 0.9rem; margin: 0; }
+
+    .case-cta {
+      margin: 4rem 0 5rem; padding: 3rem 1.5rem; text-align: center; border-radius: 1.2rem;
+      background: linear-gradient(150deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%); color: #fff;
+    }
+    .case-cta h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .case-cta p { color: rgba(255,255,255,0.9); margin-bottom: 1.75rem; }
+    .case-cta .btn-cta {
+      background: #fff; color: var(--teal-dark); font-weight: 700; border-radius: 2rem;
+      padding: 0.85rem 2.5rem; text-decoration: none; display: inline-block; transition: transform 0.2s;
+    }
+    .case-cta .btn-cta:hover { transform: translateY(-2px); }
+
+    .diagram { margin: 1.5rem 0 0; background:#fff; border:1px solid var(--line); border-radius:0.9rem; padding:1.25rem; }
+    .diagram svg { width:100%; height:auto; display:block; font-family:'Noto Sans JP',sans-serif; }
+    .diagram figcaption { font-size:0.78rem; color:#94a3b8; margin-top:0.5rem; text-align:center; }
+    .feature > p { color: var(--text-mid); font-size: 0.93rem; }
+
+    footer { background-color: #071520; border-top: 1px solid rgba(13,148,136,0.2); }
+    .article-date { color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 1rem 0 0; }
+    .article-body { padding-top: 3rem; }
+    .article-body .article-lead { font-size: 1.02rem; color: var(--text-dark); }
+    .article-body h2 {
+      font-size: 1.35rem; font-weight: 700; padding-left: 0.9rem; margin: 3.5rem 0 1.25rem;
+      border-left: 4px solid var(--teal);
+    }
+    .article-body h3 { font-size: 1.05rem; font-weight: 700; margin: 2rem 0 0.6rem; color: var(--indigo); }
+    .article-body p, .article-body li { color: var(--text-mid); }
+    .article-body ul { padding-left: 1.3rem; }
+    .article-body li { margin-bottom: 0.35rem; }
+    .compare-table { font-size: 0.9rem; margin: 1rem 0 1.5rem; }
+    .compare-table th, .compare-table td { padding: 0.75rem; vertical-align: top; border-color: var(--line); }
+    .compare-table thead th { background: #f0fdfa; color: var(--teal-dark); font-weight: 700; }
+    .compare-table tbody th { white-space: nowrap; color: var(--text-dark); }
+    .compare-table td { color: var(--text-mid); }
+    .case-link { color: var(--teal-dark); font-weight: 700; text-decoration: none; }
+    .case-link:hover { text-decoration: underline; }
+    .column-card {
+      display: block; background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      padding: 1.5rem 1.75rem; text-decoration: none; color: inherit; height: 100%;
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    .column-card:hover { border-color: rgba(13,148,136,0.4); box-shadow: 0 10px 30px rgba(13,148,136,0.12); }
+    .column-card .column-tag { font-size: 0.72rem; font-weight: 700; color: var(--teal-dark); }
+    .column-card h2, .column-card h3 { font-size: 1.05rem; font-weight: 700; margin: 0.4rem 0 0.5rem; line-height: 1.6; border: 0; padding: 0; color: var(--text-dark); }
+    .column-card p { font-size: 0.88rem; color: var(--text-mid); margin: 0; }
+    .column-card time { font-size: 0.78rem; color: #94a3b8; }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">ケイデザイン</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">トップ</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#strengths">強み</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#recent-dev">実績</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#skills">対応技術</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">コラム</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="container" style="max-width: 860px;">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">トップ</a></li>
+          <li class="breadcrumb-item"><a href="index.html">コラム</a></li>
+          <li class="breadcrumb-item active" aria-current="page">電流センサで稼働状況とCO2を見える化</li>
+        </ol>
+      </nav>
+      <span class="case-label">コラム ／ センサ・データの見える化</span>
+      <h1>電流センサで設備の稼働状況と<br class="d-none d-lg-inline">CO2排出量を見える化する方法</h1>
+      <p class="article-date"><time datetime="2026-12-07">2026年12月7日</time></p>
+    </div>
+  </header>
+
+  <main class="container article-body" style="max-width: 860px;">
+
+    <p class="article-lead">「どの設備が、いつ、どれくらい動いているのか知りたい」。けれど、古い設備には通信機能がなく、制御盤を改造するのも大変です。そんなときに手軽な方法が、電流センサを使った見える化です。電流がわかれば、稼働状況だけでなく、使った電力量やCO2排出量の目安も計算できます。この記事では、電流から電力量・CO2排出量を出す考え方と、計測から画面に表示するまでの全体の流れ、構成を考えるときのポイントを紹介します。</p>
+
+    <h2>なぜ「電流」を測るのか</h2>
+    <p>設備は動いているときに電気を使い、止まっているときはほとんど使いません。つまり、電源の線に流れる電流を測れば、設備の中身に手を入れなくても「動いている／止まっている」がわかります。</p>
+    <p>よく使われるのは、電線を挟むだけで取り付けられるクランプ式の電流センサ（CT）です。電線を切ったりつなぎ直したりする必要がないので、稼働中の設備にも後から取り付けやすいのが利点です。</p>
+    <ul>
+      <li><strong>稼働・停止の判定</strong>：電流が一定の値を超えたら「稼働」とみなす</li>
+      <li><strong>負荷の大きさ</strong>：電流の大きさから、空運転か本稼働かの目安がわかる</li>
+      <li><strong>電力量・CO2排出量の目安</strong>：電流に電圧や力率を組み合わせて、電力量とCO2排出量の目安を出せる</li>
+    </ul>
+
+    <h2>電流からCO2排出量を出す</h2>
+    <p>取引先から排出量の報告を求められたり、削減の目標を立てたりと、工場のCO2排出量を把握する必要が増えています。電気によるCO2排出量は、次の2段階で計算します。</p>
+
+    <h3>1. 電流から電力量（kWh）を出す</h3>
+    <p>電力は「電圧 × 電流 × 力率」で求められます（三相の設備では、さらに√3を掛けます）。これに稼働した時間を掛けると、電力量（kWh）になります。電圧と力率は、設備に合わせた値を設定しておき、電流だけを測って計算する方法があります。</p>
+
+    <h3>2. 電力量にCO2排出係数を掛ける</h3>
+    <p>電力量に、電気1kWhあたりのCO2排出量（排出係数）を掛けると、CO2排出量になります。排出係数は電力会社ごとに異なり、環境省と経済産業省が毎年公表しています。</p>
+
+    <div class="table-responsive">
+      <table class="table compare-table">
+        <tbody>
+          <tr><th scope="row">電力量（kWh）</th><td>電圧 × 電流 × 力率 × 稼働時間 ÷ 1000</td></tr>
+          <tr><th scope="row">CO2排出量（kg-CO2）</th><td>電力量（kWh） × 排出係数（kg-CO2/kWh）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>どんな場面で役立つか</h3>
+    <ul>
+      <li><strong>削減の対策を立てる</strong>：工場全体の数字だけではわからない、どの設備がどれだけ出しているかがわかる</li>
+      <li><strong>取引先への報告</strong>：大手企業がサプライチェーン全体の排出量を把握する動きが広がり、取引先の工場にも排出量の報告を求めるケースが増えている</li>
+      <li><strong>製品ごとの排出量</strong>：設備ごとの稼働と電力量から、製品ごとの排出量を割り振る材料になる</li>
+    </ul>
+
+    <h3>精度についての注意</h3>
+    <p>電圧と力率を設定値にする方法は、手軽に設備ごとの傾向をつかむのに向いています。ただし、実際の電圧や力率は運転状態によって変わるため、計算結果は推計値になります。社外に出す数字に使う場合は「推計値」であることを明記するか、電圧や力率も測れる電力計と組み合わせると安心です。</p>
+    <p>なお、温対法や省エネ法に基づく国への報告では、一般に電力会社から購入した電力量をもとに工場全体の排出量を計算します。設備ごとの計測は、その内訳を把握して削減につなげるためのものと考えるとわかりやすいでしょう。</p>
+
+    <h2>見える化までの全体の流れ</h2>
+    <p>システムは、大きく次の4つの部分でできています。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 860 150" role="img" aria-labelledby="cs-title cs-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="cs-title">電流センサによる見える化システムの流れ</title>
+        <desc id="cs-desc">電流センサで計測し、無線ユニットで送信し、受信機で受け取り、集計してパソコンなどの画面に表示する。</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+          </marker>
+        </defs>
+        <rect x="5" y="30" width="150" height="90" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="80" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">電流センサ</text>
+        <text x="80" y="94" text-anchor="middle" font-size="12" fill="#475569">電線に取り付け</text>
+        <line x1="157" y1="75" x2="173" y2="75" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="177" y="30" width="150" height="90" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="252" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">無線ユニット</text>
+        <text x="252" y="94" text-anchor="middle" font-size="12" fill="#475569">計測値を送信</text>
+        <line x1="329" y1="75" x2="353" y2="75" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        <text x="341" y="62" text-anchor="middle" font-size="11" fill="#0f766e">無線</text>
+        <rect x="357" y="30" width="150" height="90" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="432" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">受信機</text>
+        <text x="432" y="94" text-anchor="middle" font-size="12" fill="#475569">データを受け取る</text>
+        <line x1="509" y1="75" x2="525" y2="75" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="529" y="30" width="150" height="90" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="604" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">集計</text>
+        <text x="604" y="94" text-anchor="middle" font-size="12" fill="#475569">稼働時間などを計算</text>
+        <line x1="681" y1="75" x2="697" y2="75" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="701" y="30" width="150" height="90" rx="12" fill="#f5f3ff" stroke="#a78bfa"/>
+        <text x="776" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">表示</text>
+        <text x="776" y="94" text-anchor="middle" font-size="12" fill="#475569">グラフ・一覧</text>
+      </svg>
+      <figcaption>電流センサによる見える化の流れ（イメージ）</figcaption>
+    </figure>
+
+    <h3>1. 計測：電流センサ</h3>
+    <p>測りたい設備の電源の線に、電流センサを取り付けます。設備の大きさに合わせて、測れる電流の範囲が合ったセンサを選びます。</p>
+
+    <h3>2. 送信：無線ユニット</h3>
+    <p>センサの値を読み取り、受信機へ送る小さなユニットです。設備ごとに1台ずつ置くのが基本です。</p>
+
+    <h3>3. 受信と集計</h3>
+    <p>複数の無線ユニットから届いたデータを受信機で受け取り、パソコンなどに記録します。記録したデータから、設備ごとの稼働時間や稼働率、時間帯ごとの使用状況などを集計します。</p>
+
+    <h3>4. 表示</h3>
+    <p>集計した結果を、グラフや一覧で表示します。ブラウザで見られる画面にしておくと、事務所のパソコンからでも、現場から離れた場所からでも状況を確認できます。</p>
+
+    <h2>有線か、無線か</h2>
+    <p>センサのデータを集める方法には、有線と無線があります。どちらが良いかは現場によって変わります。</p>
+    <div class="table-responsive">
+      <table class="table compare-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">有線（RS-485など）</th><th scope="col">無線</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">設置工事</th><td>通信線の配線が必要</td><td>配線が少なく、後付けしやすい</td></tr>
+          <tr><th scope="row">通信の安定性</th><td>安定しやすい</td><td>金属の多い場所や距離によって届きにくいことがある</td></tr>
+          <tr><th scope="row">向いている場面</th><td>新しく盤を作る、配線ルートを確保できる</td><td>稼働中の設備に後から付けたい、設置場所が点在している</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>無線を選ぶ場合は、本格的に導入する前に、実際の設置場所で電波がきちんと届くかを試しておくと安心です。</p>
+
+    <h2>構成を考えるときのポイント</h2>
+    <ul>
+      <li><strong>何を知りたいかを先に決める</strong>：稼働・停止だけでよいのか、負荷の大きさや電力量の目安まで欲しいのかで、選ぶセンサや集計の内容が変わります。</li>
+      <li><strong>データを取る間隔を決める</strong>：細かく取るほど詳しくわかりますが、データ量や無線の通信量が増えます。目的に合った間隔にします。</li>
+      <li><strong>「稼働」の基準を決める</strong>：待機中でも少し電流が流れる設備は多いので、どの値を超えたら稼働とみなすかを、実際の値を見ながら決めます。</li>
+      <li><strong>見る人に合わせた画面にする</strong>：現場の担当者はリアルタイムの状況、管理者は日ごと・月ごとの集計、というように、見たいものは人によって違います。</li>
+    </ul>
+
+    <h2>ハードとソフトをまとめて考える</h2>
+    <p>このしくみは、センサや無線などのハードウェアと、集計や画面などのソフトウェアがつながって初めて役に立ちます。別々の会社に頼むと、データの形式や通信の取り決めのすり合わせに手間がかかりがちです。</p>
+    <p>ケイデザインでは、電流センサの値を無線で送信し、受信・集計して、電力量とCO2排出量を算出・表示するまでのシステムを構成した実績があります。センサや回路の側と、集計や画面の側の両方がわかるので、全体を見通した構成をご提案できます。</p>
+    <p>有線でPLCにつなぐ場合は、MODBUSを使う方法もあります。詳しくは<a href="modbus-basics.html">「MODBUSとは？PLCに計測点を後から追加する方法」</a>をご覧ください。</p>
+
+    <section class="case-cta">
+      <h2>設備の稼働状況とCO2排出量、見える化しませんか？</h2>
+      <p>センサの選定から、無線・有線でのデータ収集、集計と表示の画面まで一貫して対応します。<br class="d-none d-md-inline">「この設備の稼働時間を知りたい」という段階からお気軽にご相談ください。</p>
+      <a href="../index.html#contact" class="btn-cta">お問い合わせはこちら</a>
+    </section>
+
+  </main>
+
+  <footer class="py-5">
+    <div class="container">
+      <p class="m-0 text-center text-white small">Copyright &copy; kdesign 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
