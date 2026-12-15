@@ -162,6 +162,8 @@
     .article-body p, .article-body li { color: var(--text-mid); }
     .article-body ul { padding-left: 1.3rem; }
     .article-body li { margin-bottom: 0.35rem; }
+    .article-body .case-cta h2 { border-left: 0; padding-left: 0; margin: 0 0 0.75rem; }
+    .article-body .case-cta p { color: rgba(255,255,255,0.9); }
     .compare-table { font-size: 0.9rem; margin: 1rem 0 1.5rem; }
     .compare-table th, .compare-table td { padding: 0.75rem; vertical-align: top; border-color: var(--line); }
     .compare-table thead th { background: #f0fdfa; color: var(--teal-dark); font-weight: 700; }
@@ -262,7 +264,7 @@
     <p>PLCメーカ純正のアナログ入力ユニットなどを追加する方法です。確実ですが、盤内に空きスペースが必要で、センサまでの配線を盤まで引き込む必要があります。</p>
 
     <h3>2. MODBUS対応の市販センサや変換器を使う</h3>
-    <p>MODBUSに対応した市販のセンサや、アナログ信号をMODBUSに変換する機器を使う方法です。必要な機能や点数がちょうど合う製品があれば、手軽に導入できます。</p>
+    <p>MODBUSに対応した市販のセンサや、アナログ信号をMODBUSに変換する機器を使う方法です。必要な機能や点数がちょうど合う製品があれば、手軽に導入できます。アナログ信号の種類は、<a href="analog-signal-plc.html" class="case-link">4-20mAと0-10Vの違い</a>で説明しています。</p>
 
     <h3>3. 用途に合わせたMODBUSユニットを作る</h3>
     <p>市販品では測りたいものや点数、取り付け方が合わないときは、必要な機能だけを持ったMODBUSの子機を設計する方法があります。設置場所の近くにユニットを置き、通信線でPLCとつなぐだけなので、盤の改造や長い配線を減らせます。</p>

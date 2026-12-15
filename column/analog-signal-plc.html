@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="センサの出力でよく使われる4-20mAと0-10Vの違いと選び方、PLCに取り込む3つの方法、実際の温度や圧力に直すスケーリングの計算式を解説。値がおかしいときの確認ポイントと、導入前のチェックリスト付き。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="canonical" href="https://katsuooo.github.io/kdesign-homepage/column/analog-signal-plc.html">
+  <link rel="icon" href="../img/favicon.ico">
+  <title>コラム：4-20mAと0-10Vの違いは？センサのアナログ信号をPLCに取り込む方法 | ケイデザイン</title>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ケイデザイン">
+  <meta property="og:title" content="4-20mAと0-10Vの違いは？センサのアナログ信号をPLCに取り込む方法">
+  <meta property="og:description" content="センサの出力でよく使われる4-20mAと0-10Vの違いと選び方、PLCに取り込む3つの方法、実際の温度や圧力に直すスケーリングの計算式を解説。値がおかしいときの確認ポイントと、導入前のチェックリスト付き。">
+  <meta property="og:url" content="https://katsuooo.github.io/kdesign-homepage/column/analog-signal-plc.html">
+  <meta property="og:image" content="https://katsuooo.github.io/kdesign-homepage/img/icon_work/icon.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "4-20mAと0-10Vの違いは？センサのアナログ信号をPLCに取り込む方法",
+      "description": "センサの出力でよく使われる4-20mAと0-10Vの違いと選び方、PLCに取り込む3つの方法、実際の温度や圧力に直すスケーリングの計算式を解説。値がおかしいときの確認ポイントと、導入前のチェックリスト付き。",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "publisher": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "mainEntityOfPage": "https://katsuooo.github.io/kdesign-homepage/column/analog-signal-plc.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://katsuooo.github.io/kdesign-homepage/" },
+        { "@type": "ListItem", "position": 2, "name": "コラム", "item": "https://katsuooo.github.io/kdesign-homepage/column/" },
+        { "@type": "ListItem", "position": 3, "name": "4-20mAと0-10Vの違い", "item": "https://katsuooo.github.io/kdesign-homepage/column/analog-signal-plc.html" }
+      ]
+    }
+  ]
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0d9488; --teal-dark: #0f766e; --teal-light: #14b8a6;
+      --indigo: #4338ca; --violet: #7c3aed;
+      --text-dark: #0f172a; --text-mid: #475569; --line: #e2e8f0;
+    }
+    body { font-family: 'Noto Sans JP', sans-serif; color: var(--text-dark); line-height: 1.9; }
+
+    .navbar-custom {
+      background: rgba(30, 10, 70, 0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(167,139,250,0.15);
+    }
+    .navbar-custom .navbar-brand { font-weight: 300; font-size: 20px; letter-spacing: 0.1rem; }
+    .navbar-custom .nav-link { font-weight: 300; font-size: 15px; }
+
+    .case-hero {
+      background: linear-gradient(150deg, #4338ca 0%, #7c3aed 50%, #6366f1 100%);
+      color: #fff;
+      padding: calc(56px + 4rem) 0 4rem;
+    }
+    .case-hero .breadcrumb { font-size: 0.8rem; margin-bottom: 1.5rem; }
+    .case-hero .breadcrumb a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .case-hero .breadcrumb a:hover { color: #fff; }
+    .case-hero .breadcrumb-item.active { color: rgba(255,255,255,0.95); }
+    .case-hero .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.5); }
+    .case-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12rem;
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 2rem; padding: 0.2rem 0.8rem; margin-bottom: 1rem;
+    }
+    .case-hero h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.55; letter-spacing: 0.03rem; }
+    @media (min-width: 992px) { .case-hero h1 { font-size: 2.2rem; } }
+    .case-hero .lead { color: rgba(255,255,255,0.88); font-size: 1rem; margin-top: 1rem; }
+
+    .case-summary {
+      background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      box-shadow: 0 8px 32px rgba(15,23,42,0.08);
+      margin-top: -2.5rem; position: relative; padding: 1.75rem 2rem;
+    }
+    .case-summary dt { font-size: 0.78rem; color: var(--teal-dark); font-weight: 700; letter-spacing: 0.05rem; }
+    .case-summary dd { margin-bottom: 0.9rem; font-size: 0.95rem; }
+    .case-summary dd:last-child { margin-bottom: 0; }
+
+    .case-section { padding: 4rem 0 1rem; }
+    .case-section h2 {
+      font-size: 1.35rem; font-weight: 700; padding-left: 0.9rem; margin-bottom: 1.5rem;
+      border-left: 4px solid var(--teal);
+    }
+    .case-section p { color: var(--text-mid); }
+
+    .before-after { display: grid; gap: 1rem; }
+    @media (min-width: 768px) { .before-after { grid-template-columns: 1fr auto 1fr; align-items: stretch; } }
+    .ba-box { border-radius: 0.9rem; padding: 1.5rem; }
+    .ba-box h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .ba-box p { margin: 0; font-size: 0.92rem; }
+    .ba-before { background: #f8fafc; border: 1px solid var(--line); }
+    .ba-before h3 { color: var(--text-mid); }
+    .ba-after { background: #f0fdfa; border: 1px solid rgba(13,148,136,0.25); }
+    .ba-after h3 { color: var(--teal-dark); }
+    .ba-arrow { display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 1.6rem; }
+    @media (max-width: 767px) { .ba-arrow { transform: rotate(90deg); } }
+
+    .feature { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+    .feature:first-of-type { border-top: 0; padding-top: 0.5rem; }
+    .feature h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .feature h3 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--teal); color: #fff;
+      font-size: 0.85rem; margin-right: 0.5rem; vertical-align: 0.1rem;
+    }
+    .feature ul { color: var(--text-mid); padding-left: 1.2rem; font-size: 0.93rem; }
+    .feature ul li { margin-bottom: 0.3rem; }
+    .feature figure { margin: 0; }
+    .feature figure img {
+      width: 100%; height: auto; border-radius: 0.6rem;
+      border: 1px solid var(--line); box-shadow: 0 4px 20px rgba(15,23,42,0.08);
+    }
+    .feature figcaption { font-size: 0.78rem; color: #94a3b8; margin-top: 0.5rem; text-align: center; }
+
+    .point-card { background: #f5f3ff; border: 1px solid rgba(124,58,237,0.12); border-radius: 0.9rem; padding: 1.5rem; height: 100%; }
+    .point-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.5rem; }
+    .point-card p { font-size: 0.9rem; margin: 0; }
+
+    .case-cta {
+      margin: 4rem 0 5rem; padding: 3rem 1.5rem; text-align: center; border-radius: 1.2rem;
+      background: linear-gradient(150deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%); color: #fff;
+    }
+    .case-cta h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .case-cta p { color: rgba(255,255,255,0.9); margin-bottom: 1.75rem; }
+    .case-cta .btn-cta {
+      background: #fff; color: var(--teal-dark); font-weight: 700; border-radius: 2rem;
+      padding: 0.85rem 2.5rem; text-decoration: none; display: inline-block; transition: transform 0.2s;
+    }
+    .case-cta .btn-cta:hover { transform: translateY(-2px); }
+
+    .diagram { margin: 1.5rem 0 0; background:#fff; border:1px solid var(--line); border-radius:0.9rem; padding:1.25rem; }
+    .diagram svg { width:100%; height:auto; display:block; font-family:'Noto Sans JP',sans-serif; }
+    .diagram figcaption { font-size:0.78rem; color:#94a3b8; margin-top:0.5rem; text-align:center; }
+    .feature > p { color: var(--text-mid); font-size: 0.93rem; }
+
+    footer { background-color: #071520; border-top: 1px solid rgba(13,148,136,0.2); }
+    .article-date { color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 1rem 0 0; }
+    .article-body { padding-top: 3rem; }
+    .article-body .article-lead { font-size: 1.02rem; color: var(--text-dark); }
+    .article-body h2 {
+      font-size: 1.35rem; font-weight: 700; padding-left: 0.9rem; margin: 3.5rem 0 1.25rem;
+      border-left: 4px solid var(--teal);
+    }
+    .article-body h3 { font-size: 1.05rem; font-weight: 700; margin: 2rem 0 0.6rem; color: var(--indigo); }
+    .article-body p, .article-body li { color: var(--text-mid); }
+    .article-body ul { padding-left: 1.3rem; }
+    .article-body li { margin-bottom: 0.35rem; }
+    .article-body .case-cta h2 { border-left: 0; padding-left: 0; margin: 0 0 0.75rem; }
+    .article-body .case-cta p { color: rgba(255,255,255,0.9); }
+    .compare-table { font-size: 0.9rem; margin: 1rem 0 1.5rem; }
+    .compare-table th, .compare-table td { padding: 0.75rem; vertical-align: top; border-color: var(--line); }
+    .compare-table thead th { background: #f0fdfa; color: var(--teal-dark); font-weight: 700; }
+    .compare-table tbody th { white-space: nowrap; color: var(--text-dark); }
+    .compare-table td { color: var(--text-mid); }
+    .case-link { color: var(--teal-dark); font-weight: 700; text-decoration: none; }
+    .case-link:hover { text-decoration: underline; }
+    .column-card {
+      display: block; background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      padding: 1.5rem 1.75rem; text-decoration: none; color: inherit; height: 100%;
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    .column-card:hover { border-color: rgba(13,148,136,0.4); box-shadow: 0 10px 30px rgba(13,148,136,0.12); }
+    .column-card .column-tag { font-size: 0.72rem; font-weight: 700; color: var(--teal-dark); }
+    .column-card h2, .column-card h3 { font-size: 1.05rem; font-weight: 700; margin: 0.4rem 0 0.5rem; line-height: 1.6; border: 0; padding: 0; color: var(--text-dark); }
+    .column-card p { font-size: 0.88rem; color: var(--text-mid); margin: 0; }
+    .column-card time { font-size: 0.78rem; color: #94a3b8; }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">ケイデザイン</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">トップ</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#strengths">強み</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#recent-dev">実績</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#skills">対応技術</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">コラム</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="container" style="max-width: 860px;">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">トップ</a></li>
+          <li class="breadcrumb-item"><a href="index.html">コラム</a></li>
+          <li class="breadcrumb-item active" aria-current="page">4-20mAと0-10Vの違い</li>
+        </ol>
+      </nav>
+      <span class="case-label">コラム ／ センサ・PLC</span>
+      <h1>4-20mAと0-10Vの違いは？<br class="d-none d-md-inline">センサのアナログ信号をPLCに取り込む方法</h1>
+      <p class="article-date"><time datetime="2026-12-15">2026年12月15日</time></p>
+    </div>
+  </header>
+
+  <main class="container article-body" style="max-width: 860px;">
+
+    <p class="article-lead">温度・圧力・流量などのセンサを選ぶと、仕様書に「出力：4-20mA」「出力：0-10V」と書かれています。どちらを選べばよいのか、PLCにはどうつなげばよいのか。この記事では、<strong>2つのアナログ信号の違いと選び方、PLCに取り込んで実際の値に直す計算方法、つまずきやすいポイント</strong>をまとめました。</p>
+
+    <h2>4-20mAと0-10Vの違い</h2>
+    <p>どちらも、計測した値の大きさを電気信号の大きさで伝える方法です。4-20mAは<strong>電流</strong>で、0-10Vは<strong>電圧</strong>で伝えます。たとえば0〜100℃を測る温度センサなら、0℃で4mA（または0V）、100℃で20mA（または10V）を出力します。</p>
+    <div class="table-responsive">
+      <table class="table compare-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">4-20mA（電流）</th><th scope="col">0-10V（電圧）</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">長い配線</th><td>向いている。配線の抵抗で値がずれにくい</td><td>短い配線向き。電圧降下やノイズの影響を受けやすい</td></tr>
+          <tr><th scope="row">断線の検出</th><td>しやすい。0mAなら異常とわかる</td><td>しにくい。0Vが「計測値がゼロ」なのか断線なのか区別できない</td></tr>
+          <tr><th scope="row">複数の機器で受ける</th><td>直列につなぐ（受ける側の抵抗の合計に上限がある）</td><td>並列につなぐ</td></tr>
+          <tr><th scope="row">テスタでの確認</th><td>回路の途中に電流計を入れる</td><td>端子間に当てるだけで手軽</td></tr>
+          <tr><th scope="row">向いている場面</th><td>盤から離れた場所のセンサ、ノイズの多い工場</td><td>盤内や装置内など、近い距離の接続</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>このほかに、1-5V、0-5V、0-20mAなどの信号を使う機器もあります。</p>
+
+    <h3>なぜ0mAではなく4mAから始まるのか</h3>
+    <p>計測値がゼロのときにも4mAを流しておけば、<strong>「値がゼロ」と「断線・故障」を区別できる</strong>からです。もう1つの理由は、この4mAをセンサ自身の電源として使えることです。そのため、電源線と信号線を兼ねた2本の線だけで動くセンサ（2線式）が作れます。</p>
+
+    <h2>どちらを選べばよいか</h2>
+    <ul>
+      <li><strong>センサが盤から離れている、近くにインバータやモータがある</strong>：4-20mA</li>
+      <li><strong>断線に気づけないと困る</strong>：4-20mA</li>
+      <li><strong>盤内や装置内の短い配線で、手軽に確認したい</strong>：0-10V</li>
+      <li><strong>PLCにアナログ入力がすでにある</strong>：その入力が対応している信号に合わせる</li>
+    </ul>
+    <p>迷ったときは、配線の長さやノイズに余裕がある4-20mAを選んでおくと安心です。</p>
+
+    <h2>PLCに取り込む3つの方法</h2>
+    <h3>1. PLCのアナログ入力で受ける</h3>
+    <p>アナログ入力を内蔵したPLCや、アナログ入力の増設ユニットにつなぐ、いちばん基本的な方法です。電圧と電流の両方に対応している製品が多く、<strong>端子のつなぎ方やスイッチ、パラメータで切り替え</strong>ます。</p>
+    <h3>2. 抵抗で電流を電圧に変えて受ける</h3>
+    <p>電圧入力しかない場合は、250Ωの抵抗に4-20mAを流すと、抵抗の両端の電圧が1〜5Vになります（電圧＝電流×抵抗）。抵抗の誤差がそのまま計測の誤差になるので、精度のよいものを使います。</p>
+    <h3>3. MODBUSなどの通信に変換して受ける</h3>
+    <p>センサの近くでアナログ信号を数値に変換し、通信でPLCに送る方法です。<strong>PLCのアナログ入力が足りないときや、離れた場所に計測点がいくつもあるとき</strong>に向いています。しくみは<a href="modbus-basics.html" class="case-link">MODBUSとは？PLCに計測点を後から追加する方法</a>で説明しています。</p>
+
+    <h2>取り込んだ値を実際の温度や圧力に直す（スケーリング）</h2>
+    <p>信号の大きさから実際の値を求める式は、次のとおりです。</p>
+    <ul>
+      <li><strong>4-20mAの場合</strong>：計測値 ＝（電流［mA］－ 4）÷ 16 ×（上限 － 下限）＋ 下限</li>
+      <li><strong>0-10Vの場合</strong>：計測値 ＝ 電圧［V］÷ 10 ×（上限 － 下限）＋ 下限</li>
+    </ul>
+    <p>いくつか計算してみると、次のようになります。</p>
+    <div class="table-responsive">
+      <table class="table compare-table">
+        <thead>
+          <tr><th scope="col">4-20mA</th><th scope="col">0-10V</th><th scope="col">0〜100℃のセンサ</th><th scope="col">-50〜150℃のセンサ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">4mA</th><td>0V</td><td>0℃</td><td>-50℃</td></tr>
+          <tr><th scope="row">8mA</th><td>2.5V</td><td>25℃</td><td>0℃</td></tr>
+          <tr><th scope="row">12mA</th><td>5V</td><td>50℃</td><td>50℃</td></tr>
+          <tr><th scope="row">16mA</th><td>7.5V</td><td>75℃</td><td>100℃</td></tr>
+          <tr><th scope="row">20mA</th><td>10V</td><td>100℃</td><td>150℃</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>実際のPLCの中では、信号は「0〜4000」のような整数（デジタル値）になっています。たとえば4-20mAを0〜4000に変換する設定なら、デジタル値2000は12mAにあたり、0〜100℃のセンサでは50℃です。<strong>どの範囲の数値になるかは機種と設定で違う</strong>ので、取扱説明書で確認します。</p>
+    <p>プログラムで計算するときは、<strong>割り算を先にすると小数点以下が切り捨てられて</strong>値が粗くなります。整数で計算する場合は掛け算を先にし、途中の値が大きくなるので32bitで扱うのが安全です。</p>
+
+    <h2>値がおかしいときの確認ポイント</h2>
+    <div class="table-responsive">
+      <table class="table compare-table">
+        <thead>
+          <tr><th scope="col">症状</th><th scope="col">まず疑うところ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">値がまったく変わらない</th><td>入力の種類（電圧／電流）の設定違い、＋/－の逆接続、センサの電源</td></tr>
+          <tr><th scope="row">下限より低い値になる</th><td>断線、2線式センサの電源の入れ忘れ（電流が4mAより小さい）</td></tr>
+          <tr><th scope="row">全体に一定の割合でずれる</th><td>スケーリングの上限・下限の間違い、0-20mAと4-20mAの設定違い</td></tr>
+          <tr><th scope="row">値がふらつく</th><td>ノイズ、シールドの接地、動力線との並走</td></tr>
+          <tr><th scope="row">高い値で頭打ちになる</th><td>電源電圧の不足、受ける側の抵抗が大きすぎる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>2線式と4線式を取り違えない</h3>
+    <p>4-20mAのセンサには、信号線から電源をもらう<strong>2線式</strong>と、電源を別につなぐ<strong>4線式</strong>があります。2線式は、DC24Vなどの電源・センサ・PLCの入力を1周の輪になるようにつなぎます。電源を入れないと電流は流れません。逆に、自分で電流を出す4線式の信号線に外から電源をつなぐと、故障の原因になります。</p>
+    <h3>電流入力に電圧をかけない</h3>
+    <p>電流入力は内部の抵抗が小さいため、<strong>電圧出力のセンサや電源を直接つなぐと、大きな電流が流れて壊れる</strong>ことがあります。配線する前に、入力の設定とセンサの出力の種類を確かめます。</p>
+    <h3>ノイズ対策</h3>
+    <p>信号線にはシールド付きのツイストペア線を使い、動力線から離して配線します。シールドは片側だけを接地するのが一般的ですが、機器の取扱説明書に指定があればそれに従います。それでもふらつくときは、PLC側の平均化処理を使います。平均する回数を増やすほど値は落ち着きますが、変化への反応は遅くなります。</p>
+
+    <h2>導入前のチェックリスト</h2>
+    <ul>
+      <li>センサの出力（4-20mA／0-10Vなど）と、PLCの入力の種類は合っているか</li>
+      <li>センサは2線式か4線式か。必要な電源は用意できているか</li>
+      <li>センサの計測範囲の上限と下限（何℃で4mA、何℃で20mAか）</li>
+      <li>PLCのアナログ入力の空き点数と、盤までの配線距離</li>
+      <li>必要な細かさ（分解能）で読み取れるか</li>
+      <li>断線したとき、設備をどう動かすか（警報・停止など）</li>
+    </ul>
+
+    <h2>関連する事例</h2>
+    <p>ケイデザインでは、アナログ電圧の入出力ユニットや、センサの値をMODBUSでPLCに送るユニットを設計してきました。</p>
+    <ul>
+      <li><a href="../works/modbus-io.html" class="case-link">導入事例：MODBUS対応IOユニット（温度計・接点入出力・アナログ電圧IO） →</a></li>
+      <li><a href="../works/modbus-sensors.html" class="case-link">MODBUS接続用センサユニット（CO2・風向・差圧・温湿度） →</a></li>
+    </ul>
+
+    <section class="case-cta">
+      <h2>センサをPLCにつなぎたい、ご相談ください</h2>
+      <p>センサの信号を受ける回路の設計から、PLCとの接続、データの見える化（ウェブアプリ）まで対応します。<br class="d-none d-md-inline">「このセンサ、うちのPLCで使える？」という段階からお気軽にどうぞ。</p>
+      <a href="../index.html#contact" class="btn-cta">お問い合わせはこちら</a>
+    </section>
+
+  </main>
+
+  <footer class="py-5">
+    <div class="container">
+      <p class="m-0 text-center text-white small">Copyright &copy; kdesign 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
