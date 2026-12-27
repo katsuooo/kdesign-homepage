@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="工場や施設のCO2削減を、測る・ムダを見つける・減らす・確かめるの4ステップで進める方法。電力の見える化でムダを探すポイント、CO2濃度による換気制御などの設備の制御、効果を正しく比べるコツを紹介します。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="canonical" href="https://katsuooo.github.io/kdesign-homepage/column/co2-reduction.html">
+  <link rel="icon" href="../img/favicon.ico">
+  <title>コラム：工場・施設のCO2削減は「測る」から。電力の見える化と設備の制御で進める方法 | ケイデザイン</title>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ケイデザイン">
+  <meta property="og:title" content="工場・施設のCO2削減は「測る」から。電力の見える化と設備の制御で進める方法">
+  <meta property="og:description" content="工場や施設のCO2削減を、測る・ムダを見つける・減らす・確かめるの4ステップで進める方法。電力の見える化でムダを探すポイント、CO2濃度による換気制御などの設備の制御、効果を正しく比べるコツを紹介します。">
+  <meta property="og:url" content="https://katsuooo.github.io/kdesign-homepage/column/co2-reduction.html">
+  <meta property="og:image" content="https://katsuooo.github.io/kdesign-homepage/img/icon_work/icon.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "工場・施設のCO2削減は「測る」から。電力の見える化と設備の制御で進める方法",
+      "description": "工場や施設のCO2削減を、測る・ムダを見つける・減らす・確かめるの4ステップで進める方法。電力の見える化でムダを探すポイント、CO2濃度による換気制御などの設備の制御、効果を正しく比べるコツを紹介します。",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "publisher": { "@type": "Organization", "name": "ケイデザイン", "url": "https://katsuooo.github.io/kdesign-homepage/" },
+      "mainEntityOfPage": "https://katsuooo.github.io/kdesign-homepage/column/co2-reduction.html"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://katsuooo.github.io/kdesign-homepage/" },
+        { "@type": "ListItem", "position": 2, "name": "コラム", "item": "https://katsuooo.github.io/kdesign-homepage/column/" },
+        { "@type": "ListItem", "position": 3, "name": "工場・施設のCO2削減は「測る」から", "item": "https://katsuooo.github.io/kdesign-homepage/column/co2-reduction.html" }
+      ]
+    }
+  ]
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0d9488; --teal-dark: #0f766e; --teal-light: #14b8a6;
+      --indigo: #4338ca; --violet: #7c3aed;
+      --text-dark: #0f172a; --text-mid: #475569; --line: #e2e8f0;
+    }
+    body { font-family: 'Noto Sans JP', sans-serif; color: var(--text-dark); line-height: 1.9; }
+
+    .navbar-custom {
+      background: rgba(30, 10, 70, 0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(167,139,250,0.15);
+    }
+    .navbar-custom .navbar-brand { font-weight: 300; font-size: 20px; letter-spacing: 0.1rem; }
+    .navbar-custom .nav-link { font-weight: 300; font-size: 15px; }
+
+    .case-hero {
+      background: linear-gradient(150deg, #4338ca 0%, #7c3aed 50%, #6366f1 100%);
+      color: #fff;
+      padding: calc(56px + 4rem) 0 4rem;
+    }
+    .case-hero .breadcrumb { font-size: 0.8rem; margin-bottom: 1.5rem; }
+    .case-hero .breadcrumb a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .case-hero .breadcrumb a:hover { color: #fff; }
+    .case-hero .breadcrumb-item.active { color: rgba(255,255,255,0.95); }
+    .case-hero .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.5); }
+    .case-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12rem;
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 2rem; padding: 0.2rem 0.8rem; margin-bottom: 1rem;
+    }
+    .case-hero h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.55; letter-spacing: 0.03rem; }
+    @media (min-width: 992px) { .case-hero h1 { font-size: 2.2rem; } }
+    .case-hero .lead { color: rgba(255,255,255,0.88); font-size: 1rem; margin-top: 1rem; }
+
+    .case-summary {
+      background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      box-shadow: 0 8px 32px rgba(15,23,42,0.08);
+      margin-top: -2.5rem; position: relative; padding: 1.75rem 2rem;
+    }
+    .case-summary dt { font-size: 0.78rem; color: var(--teal-dark); font-weight: 700; letter-spacing: 0.05rem; }
+    .case-summary dd { margin-bottom: 0.9rem; font-size: 0.95rem; }
+    .case-summary dd:last-child { margin-bottom: 0; }
+
+    .case-section { padding: 4rem 0 1rem; }
+    .case-section h2 {
+      font-size: 1.35rem; font-weight: 700; padding-left: 0.9rem; margin-bottom: 1.5rem;
+      border-left: 4px solid var(--teal);
+    }
+    .case-section p { color: var(--text-mid); }
+
+    .before-after { display: grid; gap: 1rem; }
+    @media (min-width: 768px) { .before-after { grid-template-columns: 1fr auto 1fr; align-items: stretch; } }
+    .ba-box { border-radius: 0.9rem; padding: 1.5rem; }
+    .ba-box h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .ba-box p { margin: 0; font-size: 0.92rem; }
+    .ba-before { background: #f8fafc; border: 1px solid var(--line); }
+    .ba-before h3 { color: var(--text-mid); }
+    .ba-after { background: #f0fdfa; border: 1px solid rgba(13,148,136,0.25); }
+    .ba-after h3 { color: var(--teal-dark); }
+    .ba-arrow { display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 1.6rem; }
+    @media (max-width: 767px) { .ba-arrow { transform: rotate(90deg); } }
+
+    .feature { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+    .feature:first-of-type { border-top: 0; padding-top: 0.5rem; }
+    .feature h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .feature h3 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--teal); color: #fff;
+      font-size: 0.85rem; margin-right: 0.5rem; vertical-align: 0.1rem;
+    }
+    .feature ul { color: var(--text-mid); padding-left: 1.2rem; font-size: 0.93rem; }
+    .feature ul li { margin-bottom: 0.3rem; }
+    .feature figure { margin: 0; }
+    .feature figure img {
+      width: 100%; height: auto; border-radius: 0.6rem;
+      border: 1px solid var(--line); box-shadow: 0 4px 20px rgba(15,23,42,0.08);
+    }
+    .feature figcaption { font-size: 0.78rem; color: #94a3b8; margin-top: 0.5rem; text-align: center; }
+
+    .point-card { background: #f5f3ff; border: 1px solid rgba(124,58,237,0.12); border-radius: 0.9rem; padding: 1.5rem; height: 100%; }
+    .point-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--indigo); margin-bottom: 0.5rem; }
+    .point-card p { font-size: 0.9rem; margin: 0; }
+
+    .case-cta {
+      margin: 4rem 0 5rem; padding: 3rem 1.5rem; text-align: center; border-radius: 1.2rem;
+      background: linear-gradient(150deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%); color: #fff;
+    }
+    .case-cta h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .case-cta p { color: rgba(255,255,255,0.9); margin-bottom: 1.75rem; }
+    .case-cta .btn-cta {
+      background: #fff; color: var(--teal-dark); font-weight: 700; border-radius: 2rem;
+      padding: 0.85rem 2.5rem; text-decoration: none; display: inline-block; transition: transform 0.2s;
+    }
+    .case-cta .btn-cta:hover { transform: translateY(-2px); }
+
+    .diagram { margin: 1.5rem 0 0; background:#fff; border:1px solid var(--line); border-radius:0.9rem; padding:1.25rem; }
+    .diagram svg { width:100%; height:auto; display:block; font-family:'Noto Sans JP',sans-serif; }
+    .diagram figcaption { font-size:0.78rem; color:#94a3b8; margin-top:0.5rem; text-align:center; }
+    .feature > p { color: var(--text-mid); font-size: 0.93rem; }
+
+    footer { background-color: #071520; border-top: 1px solid rgba(13,148,136,0.2); }
+    .article-date { color: rgba(255,255,255,0.8); font-size: 0.85rem; margin: 1rem 0 0; }
+    .article-body { padding-top: 3rem; }
+    .article-body .article-lead { font-size: 1.02rem; color: var(--text-dark); }
+    .article-body h2 {
+      font-size: 1.35rem; font-weight: 700; padding-left: 0.9rem; margin: 3.5rem 0 1.25rem;
+      border-left: 4px solid var(--teal);
+    }
+    .article-body h3 { font-size: 1.05rem; font-weight: 700; margin: 2rem 0 0.6rem; color: var(--indigo); }
+    .article-body p, .article-body li { color: var(--text-mid); }
+    .article-body ul { padding-left: 1.3rem; }
+    .article-body li { margin-bottom: 0.35rem; }
+    .article-body .case-cta h2 { border-left: 0; padding-left: 0; margin: 0 0 0.75rem; }
+    .article-body .case-cta p { color: rgba(255,255,255,0.9); }
+    .compare-table { font-size: 0.9rem; margin: 1rem 0 1.5rem; }
+    .compare-table th, .compare-table td { padding: 0.75rem; vertical-align: top; border-color: var(--line); }
+    .compare-table thead th { background: #f0fdfa; color: var(--teal-dark); font-weight: 700; }
+    .compare-table tbody th { white-space: nowrap; color: var(--text-dark); }
+    .compare-table td { color: var(--text-mid); }
+    .case-link { color: var(--teal-dark); font-weight: 700; text-decoration: none; }
+    .case-link:hover { text-decoration: underline; }
+    .column-card {
+      display: block; background: #fff; border: 1px solid var(--line); border-radius: 1rem;
+      padding: 1.5rem 1.75rem; text-decoration: none; color: inherit; height: 100%;
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    .column-card:hover { border-color: rgba(13,148,136,0.4); box-shadow: 0 10px 30px rgba(13,148,136,0.12); }
+    .column-card .column-tag { font-size: 0.72rem; font-weight: 700; color: var(--teal-dark); }
+    .column-card h2, .column-card h3 { font-size: 1.05rem; font-weight: 700; margin: 0.4rem 0 0.5rem; line-height: 1.6; border: 0; padding: 0; color: var(--text-dark); }
+    .column-card p { font-size: 0.88rem; color: var(--text-mid); margin: 0; }
+    .column-card time { font-size: 0.78rem; color: #94a3b8; }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">ケイデザイン</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">トップ</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#strengths">強み</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#recent-dev">実績</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#skills">対応技術</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">コラム</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+    <header class="case-hero">
+    <div class="container" style="max-width: 860px;">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">トップ</a></li>
+          <li class="breadcrumb-item"><a href="index.html">コラム</a></li>
+          <li class="breadcrumb-item active" aria-current="page">工場・施設のCO2削減は「測る」から</li>
+        </ol>
+      </nav>
+      <span class="case-label">コラム ／ 省エネ・CO2削減</span>
+      <h1>工場・施設のCO2削減は「測る」から。<br class="d-none d-lg-inline">電力の見える化と設備の制御で進める方法</h1>
+      <p class="article-date"><time datetime="2026-12-27">2026年12月27日</time></p>
+    </div>
+  </header>
+
+  <main class="container article-body" style="max-width: 860px;">
+
+    <p class="article-lead">「取引先からCO2排出量を聞かれた」「削減の目標を立てるように言われた」。こうしたご相談が、中小の工場や施設でも増えています。けれど、いざ減らそうとしても、どこから手をつければよいかわからない、というのがよく聞く声です。電気によるCO2排出量は、使った電力量に比例します。つまり、CO2を減らす近道は、<strong>電気のムダを見つけて減らすこと</strong>です。この記事では、測る・ムダを見つける・減らす・確かめる、の順番で、CO2削減を進める考え方を紹介します。</p>
+
+    <h2>CO2削減の進め方は4つのステップ</h2>
+    <p>やみくもに設備を入れ替えるより、まず今の状態を知り、ムダの大きいところから手をつけるほうが、少ない手間と費用で効果が出やすくなります。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 860 190" role="img" aria-labelledby="cr-title cr-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="cr-title">CO2削減を進める4つのステップ</title>
+        <desc id="cr-desc">使っている電力を測り、ムダを見つけ、運用や制御で減らし、効果を確かめる。確かめた結果をもとに、また次のムダを探す。</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+          </marker>
+        </defs>
+        <rect x="10" y="20" width="180" height="90" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="100" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">1. 測る</text>
+        <text x="100" y="84" text-anchor="middle" font-size="12" fill="#475569">どこで・いつ使っているか</text>
+        <line x1="192" y1="65" x2="228" y2="65" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="232" y="20" width="180" height="90" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="322" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">2. ムダを見つける</text>
+        <text x="322" y="84" text-anchor="middle" font-size="12" fill="#475569">待機・空運転・使いすぎ</text>
+        <line x1="414" y1="65" x2="450" y2="65" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="454" y="20" width="180" height="90" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="544" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">3. 減らす</text>
+        <text x="544" y="84" text-anchor="middle" font-size="12" fill="#475569">運用の見直し・制御</text>
+        <line x1="636" y1="65" x2="672" y2="65" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="676" y="20" width="174" height="90" rx="12" fill="#f5f3ff" stroke="#a78bfa"/>
+        <text x="763" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">4. 確かめる</text>
+        <text x="763" y="84" text-anchor="middle" font-size="12" fill="#475569">前後を同じ条件で比較</text>
+        <path d="M763,112 L763,160 L100,160 L100,116" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        <text x="431" y="180" text-anchor="middle" font-size="12" fill="#0f766e">結果をもとに、次のムダを探す</text>
+      </svg>
+      <figcaption>CO2削減を進める4つのステップ（イメージ）</figcaption>
+    </figure>
+
+    <h2>はじめに：「CO2排出量」と「CO2濃度」は別のもの</h2>
+    <p>CO2の話では、2つの言葉が混ざりやすいので、先に整理しておきます。</p>
+    <div class="table-responsive">
+      <table class="table compare-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">CO2排出量</th><th scope="col">CO2濃度</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">意味</th><td>事業活動で出したCO2の量</td><td>室内の空気に含まれるCO2の割合</td></tr>
+          <tr><th scope="row">単位</th><td>kg-CO2、t-CO2</td><td>ppm</td></tr>
+          <tr><th scope="row">求め方</th><td>電力量などに排出係数を掛けて計算する</td><td>CO2センサで直接測る</td></tr>
+          <tr><th scope="row">使いみち</th><td>削減目標、取引先への報告</td><td>換気が足りているかの目安</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>この2つは別のものですが、つながりもあります。後で紹介するように、<strong>CO2濃度を測って換気をちょうどよく制御すると、空調や換気ファンの電力が減り、結果としてCO2排出量の削減につながる</strong>ことがあります。</p>
+
+    <h2>1. 測る：どこで、いつ、どれだけ使っているか</h2>
+    <p>最初の一歩は、電気の請求書（検針票）です。月ごとの使用量を1年分並べるだけでも、季節による変化や、全体の大きさがわかります。電気の使用量に排出係数を掛ければ、事業所全体のCO2排出量の目安になります。</p>
+    <p>ただ、請求書でわかるのは事業所全体の合計だけです。削減の手を打つには、<strong>どの設備が、どの時間帯に</strong>使っているかを知る必要があります。そこで、主な設備ごとに電力を測ります。</p>
+    <ul>
+      <li><strong>電流センサで測る</strong>：電線を挟むだけのクランプ式なら、稼働中の設備にも後から付けやすい。電流から電力量とCO2排出量の目安を計算できる</li>
+      <li><strong>電力計で測る</strong>：電圧や力率も測るので、より正確な電力量がわかる</li>
+      <li><strong>設備のデータを使う</strong>：PLCや制御機器が持っている運転データを読み出して、稼働時間と組み合わせる</li>
+    </ul>
+    <p>電流から電力量とCO2排出量を出す計算については、<a href="current-sensor-monitoring.html">「電流センサで設備の稼働状況とCO2排出量を見える化する方法」</a>で詳しく紹介しています。</p>
+    <p>測るのは、まず使用量の大きそうな設備から数点で十分です。空調、コンプレッサー、ポンプ、炉や乾燥機など、長い時間動いている設備や、大きな電力を使う設備が候補になります。</p>
+
+    <h2>2. ムダを見つける：グラフで探す4つのパターン</h2>
+    <p>設備ごとの電力を時間ごとのグラフにすると、ムダが見えてきます。よく見つかるのは、次のようなパターンです。</p>
+
+    <h3>誰もいない時間に使っている</h3>
+    <p>夜間や休日にも電力が下がりきっていない設備は、待機電力や消し忘れがあるかもしれません。終業後から始業前までの使用量を見ると、すぐにわかります。</p>
+
+    <h3>仕事をしていないのに動いている</h3>
+    <p>生産の合間や段取り替えの間も、ポンプやファン、コンプレッサーが同じように回り続けていることがあります。生産の予定や稼働の記録と、電力のグラフを重ねてみると見つかります。</p>
+
+    <h3>必要以上に動いている</h3>
+    <p>換気ファンや空調が、人の多さや室内の状態に関係なく、いつも同じ強さで運転しているケースです。空いている時間にも混雑時と同じだけ換気していると、ファンの電力だけでなく、取り込んだ外気を冷やしたり暖めたりする空調の電力も余分にかかります。</p>
+
+    <h3>同じ設備なのに使用量が違う</h3>
+    <p>同じ種類の設備を複数台使っている場合、1台だけ使用量が多ければ、劣化や不具合、設定の違いが疑われます。フィルタの目詰まりや配管のエア漏れなどが見つかることもあります。</p>
+
+    <h2>3. 減らす：運用の見直しと、設備の制御</h2>
+    <p>ムダが見つかったら、手間と費用の小さいものから順に手を打ちます。</p>
+
+    <h3>運用の見直し：まずは費用をかけずに</h3>
+    <ul>
+      <li>終業時や休日に止める設備を決めて、手順にする</li>
+      <li>空調の設定温度や、運転を始める時刻を見直す</li>
+      <li>生産の合間に止めてよい設備を決める</li>
+      <li>フィルタの清掃やエア漏れの点検を定期的に行う</li>
+    </ul>
+    <p>運用の見直しは費用がかからない一方で、人の手に頼るので、忙しいと続かなくなりがちです。電力のグラフを現場で見られるようにしておくと、取り組みの成果が目に見えて、続けやすくなります。</p>
+
+    <h3>設備の制御：「必要なときに、必要なだけ」動かす</h3>
+    <p>人の手に頼らずにムダを減らすには、センサで状態を測り、それに合わせて設備を自動で動かす方法があります。</p>
+    <div class="table-responsive">
+      <table class="table compare-table">
+        <thead>
+          <tr><th scope="col">制御の例</th><th scope="col">測るもの</th><th scope="col">減らせるムダ</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">換気の風量制御</th><td>室内のCO2濃度</td><td>空いている時間の換気のしすぎ、外気を冷暖房する電力</td></tr>
+          <tr><th scope="row">空調の制御</th><td>温度・湿度</td><td>冷やしすぎ・暖めすぎ、人のいない場所の空調</td></tr>
+          <tr><th scope="row">ファン・ポンプの制御</th><td>差圧・流量・圧力</td><td>必要以上の風量や水量、バルブで絞っているムダ</td></tr>
+          <tr><th scope="row">自動停止</th><td>電流（稼働状態）、人の有無</td><td>使っていない設備の待機・空運転、消し忘れ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>すでにPLCで設備を制御している場合は、センサの値をPLCに取り込めば、今の制御盤を活かしたまま制御を追加できることがあります。センサをPLCにつなぐ方法は<a href="modbus-basics.html">「MODBUSとは？PLCに計測点を後から追加する方法」</a>や<a href="analog-signal-plc.html">「4-20mAと0-10Vの違いは？」</a>で紹介しています。</p>
+
+    <h3>設備の更新：効果を見込んでから</h3>
+    <p>高効率の空調やLED照明、インバータ付きのモータなどへの更新は、効果が大きい反面、費用もかかります。測ったデータがあれば、「この設備をこの時間これだけ使っているから、更新するとこれくらい減る」と見込みを立てやすくなり、どの設備から更新するかを決める材料になります。</p>
+
+    <h2>4. 確かめる：同じ条件で比べる</h2>
+    <p>手を打ったら、本当に減ったかを確かめます。ここで気をつけたいのが、比べる条件をそろえることです。</p>
+    <ul>
+      <li><strong>季節や気温をそろえる</strong>：空調の電力は気温で大きく変わる。前の月とではなく、前の年の同じ時期や、気温が近い日どうしで比べる</li>
+      <li><strong>生産量で割って比べる</strong>：生産が増えれば電力も増える。製品1個あたり、稼働1時間あたりの電力量（原単位）で比べると、取り組みの効果が見えやすい</li>
+      <li><strong>対策の前から測っておく</strong>：比べる元のデータがないと、効果を数字で示せない。対策の前に、最低でも数週間分は測っておく</li>
+    </ul>
+    <p>効果が数字で示せれば、社内での説明や、取引先への報告にも使えます。CO2排出量として報告する場合は、計算に使った排出係数や、推計値かどうかを明記しておくと安心です。</p>
+
+    <h2>CO2削減は、見える化と制御の組み合わせ</h2>
+    <p>CO2削減は、一度設備を入れ替えて終わりではなく、測って、見つけて、減らして、確かめる、のくり返しです。そのためには、センサで測るハードウェアの側と、データを記録・表示するソフトウェアの側、そして設備を動かす制御の側がつながっていることが大切です。</p>
+    <p>ケイデザインでは、CO2削減の取り組みに向けて、<strong>無線による電力計測システム</strong>を設計・納入した実績があります。設備ごとに取り付けた電流センサの値を無線で送信し、受信・集計して、電力量とCO2排出量を算出・表示するシステムです。このコラムの「1. 測る」と「2. ムダを見つける」を支えるしくみにあたります。</p>
+    <p>また、「3. 減らす」の制御の側では、商業施設でCO2濃度に応じて換気の風量を制御するためのMODBUS対応センサユニット（<a href="../works/modbus-co2.html">導入事例</a>）も開発しています。測るところから、見える化、PLCでの制御まで、全体を見通した構成をご提案できます。</p>
+    <p>見える化の画面やデータの決め方は<a href="sensor-data-visualization.html">「センサデータの見える化、何をどう見せる？」</a>もあわせてご覧ください。</p>
+
+    <section class="case-cta">
+      <h2>CO2削減の第一歩、測るところから始めませんか？</h2>
+      <p>電力の計測と見える化から、センサを使った空調・換気の制御まで一貫して対応します。<br class="d-none d-md-inline">「どの設備がどれだけ使っているか知りたい」という段階からお気軽にご相談ください。</p>
+      <a href="../index.html#contact" class="btn-cta">お問い合わせはこちら</a>
+    </section>
+
+  </main>
+
+  <footer class="py-5">
+    <div class="container">
+      <p class="m-0 text-center text-white small">Copyright &copy; kdesign 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
